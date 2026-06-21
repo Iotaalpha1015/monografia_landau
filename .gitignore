@@ -1,0 +1,27 @@
+# --- Python ---
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.venv/
+env/
+
+# --- LaTeX ---
+*.aux
+*.log
+*.toc
+*.synctex.gz
+*.fdb_latexmk
+*.fls
+*.blg
+*.bbl
+*.out
+*.pdf
+# Nota: Si deseas guardar el PDF final en GitHub, puedes desmarcar la línea de abajo
+!output/document.pdf
+
+# --- Carpetas del sistema o IDE ---
+.DS_Store
+.vscode/
+.idea/
+.gemini/
