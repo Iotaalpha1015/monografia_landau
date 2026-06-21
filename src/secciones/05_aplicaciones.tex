@@ -1,0 +1,289 @@
+% ============================================================
+%   Section 5 — Physical Applications: GaAs/AlGaAs 2DEG
+%   Units: SI throughout; energies in meV, lengths in nm.
+% ============================================================
+\section{Applications: Physical Scales in a GaAs/AlGaAs Heterostructure}
+\label{sec:applications}
+
+The theoretical framework developed in the preceding sections---the Landau
+level spectrum, the two gauge representations, and the macroscopic
+degeneracy---acquires its full physical significance when evaluated for
+a realistic material system. The GaAs/AlGaAs heterostructure provides the
+canonical experimental platform: the epitaxial mismatch between GaAs and
+Al$_x$Ga$_{1-x}$As (with $x \approx 0.3$) creates a triangular quantum
+well at the interface that confines conduction-band electrons to a strictly
+two-dimensional layer~\cite{Weisbuch1991}. The resulting
+\emph{two-dimensional electron gas} (2DEG) is characterized by a small
+effective mass $m^* = 0.067\,m_e$ and a negative effective g-factor
+$g^* = -0.44$, both arising from the strong spin--orbit coupling of the
+host lattice~\cite{LandauLifshitz1977}. These parameters place the Landau
+level energy spacings in the millielectronvolt range, making the integer
+quantum Hall effect observable at temperatures achievable with liquid-helium
+cryostats.
+
+Throughout this section, SI units are employed and energies are expressed in
+millielectronvolts (meV). The numerical results presented below were obtained
+with the Python script \texttt{scripts/landau\_examples.py}, which evaluates
+each quantity as a vectorized function of the applied field
+$B \in [0,\,10]\,\mathrm{T}$ using the constants tabulated in
+Table~\ref{tab:gaas_params}.
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Material Parameters and Fundamental Scales}
+\label{subsec:params}
+
+\begin{table}[h]
+\centering
+\caption{Physical constants and GaAs/AlGaAs material parameters used in
+the numerical calculations. All values are in SI units unless indicated.}
+\label{tab:gaas_params}
+\begin{tabular}{llll}
+\hline\hline
+\textbf{Symbol} & \textbf{Quantity} & \textbf{Value} & \textbf{Units} \\
+\hline
+$\hbar$       & Reduced Planck constant & $1.0546\times10^{-34}$ & J$\cdot$s \\[2pt]
+$e$           & Elementary charge       & $1.6022\times10^{-19}$ & C \\[2pt]
+$m_e$         & Free-electron mass      & $9.1094\times10^{-31}$ & kg \\[2pt]
+$\mu_B$       & Bohr magneton           & $9.2740\times10^{-24}$ & J/T \\[2pt]
+$\Phi_0$      & Magnetic flux quantum   & $4.1357\times10^{-15}$ & Wb \\[2pt]
+\hline
+$m^*$         & GaAs effective mass     & $0.067\,m_e$           & — \\[2pt]
+$g^*$         & GaAs effective g-factor & $-0.44$                & — \\[2pt]
+$n_e$         & 2DEG sheet density      & $2.0\times10^{11}$     & cm$^{-2}$ \\[2pt]
+\hline\hline
+\end{tabular}
+\end{table}
+
+Two energy and length scales emerge immediately from these parameters.
+The cyclotron energy $\hbar\omega_c$ sets the Landau level spacing and
+determines the minimum field required to enter the quantum regime
+($\hbar\omega_c \gg k_B T$). The magnetic length $\ell_B$ sets the spatial
+extent of each quantum state. At $B = 1\,\mathrm{T}$, for example:
+\begin{align}
+    \hbar\omega_c &= \frac{\hbar e B}{m^*}
+        = \frac{(1.0546\times10^{-34})(1.6022\times10^{-19})(1.0)}
+               {0.067 \times 9.1094\times10^{-31}} \notag \\
+        &\approx 1.728\;\mathrm{meV}\,, \label{eq:ecyc_numerical} \\[6pt]
+    \ell_B &= \sqrt{\frac{\hbar}{eB}}
+        = \sqrt{\frac{1.0546\times10^{-34}}{1.6022\times10^{-19}}}
+        \approx 25.66\;\mathrm{nm}\,. \label{eq:ellB_numerical}
+\end{align}
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Cyclotron Energy and the Quantum Regime}
+\label{subsec:cyclotron_energy}
+
+The cyclotron energy as a function of field,
+\begin{equation}
+    \hbar\omega_c(B) = \frac{\hbar e}{m^*}\,B \approx 1.728\,B\;\mathrm{meV}\,,
+    \quad B\;\mathrm{in\;T}\,,
+    \label{eq:ecyc_gaas}
+\end{equation}
+is linear in $B$ and increases at a rate of $1.728\,\mathrm{meV/T}$ for
+GaAs, nearly 15 times faster than for a free electron
+($\hbar\omega_c^{\mathrm{free}} = 0.1159\,B\;\mathrm{meV/T}$), owing to the
+small effective mass. Panel~(a) of Fig.~\ref{fig:gaas_scales} displays
+$\hbar\omega_c(B)$ together with horizontal reference lines at the thermal
+energies $k_BT$ for $T = 4.2\,\mathrm{K}$ and $T = 77\,\mathrm{K}$.
+
+The condition $\hbar\omega_c > k_BT$ defines the quantum magnetotransport
+regime. For GaAs at $T = 4.2\,\mathrm{K}$ ($k_BT \approx 0.362\,\mathrm{meV}$),
+this threshold is crossed already at
+$B^* = k_BT\,m^*/(\hbar e) \approx 0.21\,\mathrm{T}$, confirming that the
+full Landau level structure is accessible across almost the entire field
+range of Fig.~\ref{fig:gaas_scales}. At 77 K, however, the much larger
+thermal broadening ($k_BT \approx 6.64\,\mathrm{meV}$) requires fields in
+excess of $3.8\,\mathrm{T}$ to resolve individual levels---a regime that
+demands high-field magnets.
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Zeeman Splitting and the Effective g-Factor}
+\label{subsec:zeeman}
+
+In addition to the orbital quantization, the electron spin couples to the
+external field through the Zeeman interaction. In GaAs, the combined effect
+of the crystal-field potential and spin--orbit coupling strongly renormalizes
+the free-electron g-factor ($g_0 = 2$) to the small, negative value
+$g^* = -0.44$~\cite{LandauLifshitz1977}. The resulting Zeeman energy splitting
+between spin-up and spin-down sub-levels within each Landau level is
+\begin{equation}
+    \Delta E_Z(B) = |g^*|\,\mu_B\,B \approx 0.02550\,B\;\mathrm{meV}\,,
+    \quad B\;\mathrm{in\;T}\,,
+    \label{eq:zeeman_gaas}
+\end{equation}
+which is linear in $B$ and plotted in panel~(b) of Fig.~\ref{fig:gaas_scales}.
+
+A crucial comparison is the ratio of Zeeman to cyclotron energies:
+\begin{equation}
+    \frac{\Delta E_Z}{\hbar\omega_c}
+    = \frac{|g^*|\,\mu_B}{\hbar\,e/m^*}
+    = \frac{|g^*|\,m^*}{2\,m_e}
+    = \frac{0.44\times 0.067}{2}
+    \approx 0.0147\,,
+    \label{eq:zeeman_ratio}
+\end{equation}
+independent of $B$. For GaAs, the Zeeman splitting is therefore nearly
+68 times smaller than the cyclotron spacing, so the spin degeneracy of
+each Landau level is effectively preserved at moderate fields
+($B \lesssim 10\,\mathrm{T}$), and the orbital structure dominates the
+transport properties. This stands in sharp contrast to materials with a large
+effective g-factor (e.g., InAs with $g^* \approx -14.7$), where spin and
+orbital splittings are comparable.
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Magnetic Length and Landau Level Degeneracy}
+\label{subsec:mag_length_deg}
+
+The magnetic length
+\begin{equation}
+    \ell_B(B) = \sqrt{\frac{\hbar}{eB}} \approx \frac{25.66}{\sqrt{B}}\;\mathrm{nm}\,,
+    \quad B\;\mathrm{in\;T}\,,
+    \label{eq:ellB_gaas}
+\end{equation}
+decreases as $B^{-1/2}$ and represents the spatial extent of the lowest
+Landau level wave function (see Section~\ref{sec:exact_solution}).
+Panel~(c) of Fig.~\ref{fig:gaas_scales} shows that $\ell_B$ spans the range
+from $\sim 81\,\mathrm{nm}$ at $B = 0.1\,\mathrm{T}$ down to
+$\sim 8.1\,\mathrm{nm}$ at $B = 10\,\mathrm{T}$. Note that this scale is
+entirely independent of the effective mass and g-factor---it is a universal
+property of the applied field and the electron charge.
+
+The number of available quantum states per unit area in a single spin-resolved
+Landau level---the \emph{Landau level degeneracy per unit area}---is
+\begin{equation}
+    n_B = \frac{1}{2\pi\ell_B^2} = \frac{eB}{h} = \frac{B}{\Phi_0}\,,
+    \label{eq:nB_def}
+\end{equation}
+where $\Phi_0 = h/e \approx 4.136\times10^{-15}\,\mathrm{Wb}$ is the
+magnetic flux quantum. This result has a transparent interpretation: each
+state occupies an area $2\pi\ell_B^2$ in the plane, and the number of states
+equals the number of flux quanta threading the sample (see
+Section~\ref{sec:degeneracy_symmetries}). Numerically,
+\begin{equation}
+    n_B \approx 2.418\times10^{10}\,B\ \mathrm{cm}^{-2}\,,
+    \quad B\;\mathrm{in\;T}\,,
+    \label{eq:nB_numerical}
+\end{equation}
+so that at $B = 1\,\mathrm{T}$, each Landau level holds approximately
+$2.42\times10^{10}$ electrons per square centimeter.
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Integer Filling Factor and the Quantum Hall Effect}
+\label{subsec:filling_iqhe}
+
+The central quantity linking the Landau level structure to transport
+is the \emph{filling factor}
+\begin{equation}
+    \nu(B) = \frac{n_e}{n_B} = \frac{n_e\,h}{eB}\,,
+    \label{eq:filling_factor}
+\end{equation}
+which counts the number of completely filled Landau levels. For
+a fixed 2DEG density $n_e = 2.0\times10^{11}\,\mathrm{cm}^{-2}$,
+the filling factor decreases hyperbolically with field, as shown in
+panel~(d) of Fig.~\ref{fig:gaas_scales}.
+
+The integer quantum Hall effect occurs precisely when $\nu$ takes an
+integer value $\nu = N \in \mathbb{Z}^+$, at the field
+\begin{equation}
+    B_N = \frac{n_e\,h}{eN}\,,
+    \label{eq:BN_iqhe}
+\end{equation}
+at which the lowest $N$ Landau levels are completely filled and a
+gap of width $\hbar\omega_c$ separates the highest occupied from the
+lowest unoccupied level. The opening of this gap suppresses all
+longitudinal backscattering and forces $R_{xx} \to 0$, while the
+Hall resistance is quantized to the universal value~\cite{vonKlitzing1980}
+\begin{equation}
+    R_{xy} = \frac{h}{Ne^2}
+    = \frac{25\,812.807\,\Omega}{N}\,,
+    \label{eq:Rxy_plateau}
+\end{equation}
+independent of sample geometry, disorder, and material parameters.
+
+Table~\ref{tab:iqhe_crossings} lists the field values at which each
+integer filling factor is realized for the chosen $n_e$, together with
+the corresponding Hall resistance plateau. All crossings fall within
+the $[1,\,10]\,\mathrm{T}$ window that is experimentally accessible
+with superconducting magnets.
+
+\begin{table}[h]
+\centering
+\caption{IQHE plateau field positions for a GaAs/AlGaAs 2DEG with
+$n_e = 2.0\times10^{11}\,\mathrm{cm}^{-2}$.
+$B_\nu = n_e h / (e\nu)$;\;
+$R_{xy} = h/(\nu e^2)$.}
+\label{tab:iqhe_crossings}
+\begin{tabular}{ccc}
+\hline\hline
+\textbf{Filling factor} $\nu$
+    & $B_\nu$ \textbf{(T)}
+    & $R_{xy}$ \textbf{(k$\Omega$)} \\
+\hline
+1 & 8.274 & 25.813 \\
+2 & 4.137 & 12.906 \\
+3 & 2.758 &  8.604 \\
+4 & 2.069 &  6.453 \\
+5 & 1.655 &  5.163 \\
+6 & 1.379 &  4.302 \\
+7 & 1.182 &  3.687 \\
+8 & 1.034 &  3.227 \\
+\hline\hline
+\end{tabular}
+\end{table}
+
+The physical picture is as follows. As $B$ is swept upward from a low
+value, the degeneracy $n_B$ increases linearly with $B$, so fewer Landau
+levels are required to accommodate the fixed electron density $n_e$.
+Each time $\nu$ passes through an integer, a Landau level empties
+completely: the Fermi level jumps across a gap of width $\hbar\omega_c$,
+the bulk becomes incompressible, and all transport occurs through
+topologically protected edge states~\cite{Tong2016}. The precision of
+the resulting resistance quantization---better than one part in
+$10^9$---arises from the topological nature of the Chern number (see
+Eq.~\eqref{eq:chern_number}), which remains an integer regardless of
+microscopic disorder~\cite{TKNN1982}.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\linewidth]{../output/plots/gaas_scales.pdf}
+    \caption{Physical scales of the GaAs/AlGaAs 2DEG as a function of
+    applied field $B$ ($m^* = 0.067\,m_e$, $g^* = -0.44$,
+    $n_e = 2\times10^{11}\,\mathrm{cm}^{-2}$).
+    \textbf{(a)} Cyclotron energy $\hbar\omega_c$ (solid blue) with thermal
+    reference lines at 4.2 K and 77 K (dashed/dash-dot gray).
+    \textbf{(b)} Zeeman spin splitting $|\Delta E_Z| = |g^*|\mu_B B$
+    (solid red); note the ratio $\Delta E_Z/\hbar\omega_c \approx 0.015$
+    is field-independent.
+    \textbf{(c)} Magnetic length $\ell_B = \sqrt{\hbar/eB}$ (solid green)
+    with reference at $B = 1\,\mathrm{T}$.
+    \textbf{(d)} Integer filling factor $\nu = n_e h/eB$ (solid violet);
+    dashed horizontal lines mark integer values where IQHE plateaus occur,
+    with the corresponding crossing field annotated.}
+    \label{fig:gaas_scales}
+\end{figure}
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Discussion}
+\label{subsec:discussion}
+
+The four panels of Fig.~\ref{fig:gaas_scales} together encapsulate the
+essential phenomenology of Landau level physics in a realistic 2DEG. The
+linear growth of $\hbar\omega_c$ with $B$ (panel a) and the hyperbolic
+decrease of $\nu$ with $B$ (panel d) are two faces of the same physics:
+as the field is increased, the degeneracy $n_B$ of each level grows, levels
+depopulate from top to bottom, and the system traverses a succession of
+incompressible Hall plateaus. The smallness of the Zeeman ratio
+(panel b, $\Delta E_Z/\hbar\omega_c \approx 1.5\%$) means that each
+orbital Landau level carries essentially a two-fold spin degeneracy in GaAs
+at moderate fields, so the observable Hall plateaus occur at
+even filling factors $\nu = 2, 4, 6, \ldots$ unless an additional Zeeman
+gap is resolved by in-plane field tilting or exchange enhancement.
+
+The nanometer-scale magnetic length (panel c) highlights the extreme
+spatial confinement of the cyclotron orbits: at $B = 10\,\mathrm{T}$,
+each state is localized within a disk of radius $\ell_B \approx 8\,\mathrm{nm}$,
+comparable to the Fermi wavelength of the 2DEG. This confinement is the
+microscopic reason for the topological robustness of the edge-state
+transport: bulk states are spatially compactified on the scale of $\ell_B$,
+while edge states extend along the sample boundary on a much larger
+scale~\cite{Tong2016}.

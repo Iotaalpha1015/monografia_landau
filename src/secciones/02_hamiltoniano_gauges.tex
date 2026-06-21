@@ -1,0 +1,444 @@
+% ============================================================
+%   Section 2 — The Hamiltonian and Gauge Choices
+% ============================================================
+\section{The quantum Hamiltonian and gauge structure}
+\label{sec:hamiltonian_gauges}
+
+\subsection{Minimal coupling and the kinetic momentum}
+\label{subsec:minimal_coupling}
+
+Consider a particle of mass $m$ and electric charge $q$ moving in three-dimensional
+space under the influence of a static magnetic field $\mathbf{B}$ described by a
+vector potential $\mathbf{A}(\mathbf{r})$ satisfying
+$\boldsymbol{\nabla} \times \mathbf{A} = \mathbf{B}$. In the absence of any scalar
+potential ($\phi = 0$), the classical Hamiltonian obtained from the minimal coupling
+substitution $\mathbf{p} \to \mathbf{p} - (q/c)\,\mathbf{A}$ reads
+\begin{equation}
+    \mathcal{H} = \frac{1}{2m}\left(\mathbf{p} - \frac{q}{c}\,\mathbf{A}\right)^{\!2},
+    \label{eq:classical_hamiltonian}
+\end{equation}
+where $\mathbf{p}$ denotes the \emph{canonical momentum} conjugate to the position
+$\mathbf{r}$, and Gaussian (CGS) units are employed throughout. The quantity
+\begin{equation}
+    \boldsymbol{\pi} \equiv \mathbf{p} - \frac{q}{c}\,\mathbf{A}(\mathbf{r})
+    \label{eq:kinetic_momentum_def}
+\end{equation}
+is the \emph{kinetic} (or \emph{mechanical}) momentum, related to the particle
+velocity by $\boldsymbol{\pi} = m\mathbf{v}$. Unlike the canonical momentum
+$\mathbf{p}$, the kinetic momentum $\boldsymbol{\pi}$ is gauge invariant and
+directly measurable.
+
+Upon canonical quantization---promoting $\mathbf{r}$ and $\mathbf{p}$ to operators
+with $[\hat{r}_i, \hat{p}_j] = i\hbar\delta_{ij}$---the Hamiltonian
+\eqref{eq:classical_hamiltonian} becomes
+\begin{equation}
+    \hat{H} = \frac{1}{2m}\left(\hat{\mathbf{p}} - \frac{q}{c}\,\mathbf{A}(\hat{\mathbf{r}})\right)^{\!2}
+    = \frac{\hat{\boldsymbol{\pi}}^2}{2m}\,.
+    \label{eq:quantum_hamiltonian}
+\end{equation}
+The Hamiltonian is manifestly the kinetic energy of the particle; there is no
+potential energy term because the magnetic force does no work.
+
+\subsection{Commutation algebra of kinetic momentum components}
+\label{subsec:commutation_pi}
+
+The components of the kinetic momentum operator satisfy a non-trivial commutation
+relation that encodes the physical content of the magnetic field. A direct
+calculation yields
+\begin{align}
+    [\hat{\pi}_i, \hat{\pi}_j]
+    &= \left[\hat{p}_i - \frac{q}{c}A_i(\hat{\mathbf{r}}),\;
+       \hat{p}_j - \frac{q}{c}A_j(\hat{\mathbf{r}})\right] \notag \\[4pt]
+    &= -\frac{q}{c}\bigl[\hat{p}_i,\, A_j(\hat{\mathbf{r}})\bigr]
+       +\frac{q}{c}\bigl[\hat{p}_j,\, A_i(\hat{\mathbf{r}})\bigr] \notag \\[4pt]
+    &= -\frac{q}{c}\bigl(-i\hbar\,\partial_i A_j\bigr)
+       +\frac{q}{c}\bigl(-i\hbar\,\partial_j A_i\bigr) \notag \\[4pt]
+    &= \frac{i\hbar q}{c}\bigl(\partial_i A_j - \partial_j A_i\bigr)
+     = \frac{i\hbar q}{c}\,\epsilon_{ijk}\,B_k\,,
+    \label{eq:pi_commutator_general}
+\end{align}
+where we have used $[\hat{p}_i, f(\hat{\mathbf{r}})] = -i\hbar\,\partial_i f$
+and $(\boldsymbol{\nabla}\times\mathbf{A})_k = \epsilon_{ijk}\,\partial_i A_j$.
+
+For a uniform magnetic field $\mathbf{B} = B\hat{\mathbf{z}}$, the only
+non-vanishing component is
+\begin{equation}
+    \boxed{[\hat{\pi}_x,\, \hat{\pi}_y] = \frac{i\hbar q B}{c}\,.}
+    \label{eq:pi_commutator}
+\end{equation}
+This result is of fundamental importance: it states that the two components of
+the kinetic momentum perpendicular to $\mathbf{B}$ are \emph{incompatible}
+observables, satisfying an uncertainty relation
+$\Delta\pi_x\,\Delta\pi_y \geq \hbar|qB|/2c$. The non-commutativity is a
+direct consequence of the magnetic field and has no analogue for a free particle.
+Physically, this reflects the fact that the velocity components $v_x$ and $v_y$
+cannot be simultaneously specified to arbitrary precision---the Lorentz force
+continuously rotates the velocity vector, coupling the two components
+inextricably.
+
+\subsection{The cyclotron frequency and the magnetic length}
+\label{subsec:cyclotron_freq}
+
+Before proceeding to specific gauge choices, it is useful to identify the two
+fundamental scales that govern the physics. The \emph{cyclotron frequency}
+\begin{equation}
+    \omega_c = \frac{|q|B}{mc}
+    \label{eq:cyclotron_frequency}
+\end{equation}
+is the angular frequency of the classical circular orbit. It sets the energy
+spacing $\hbar\omega_c$ between successive Landau levels.
+
+The \emph{magnetic length}
+\begin{equation}
+    \ell_B = \sqrt{\frac{\hbar c}{|q|B}}
+    \label{eq:magnetic_length}
+\end{equation}
+is the characteristic quantum length scale of the problem. Its physical meaning
+is multifold:
+\begin{itemize}
+    \item It is the radius of the ground-state cyclotron orbit, i.e., the
+          spatial extent of the $n=0$ Landau level wave function.
+    \item It defines the area per quantum state: each state in a Landau level
+          occupies an area $2\pi\ell_B^2$ in the $xy$-plane, equal to the area
+          threaded by one flux quantum $\Phi_0 = hc/|q|$.
+    \item It is the de~Broglie wavelength of a particle whose kinetic energy
+          equals $\frac{1}{2}\hbar\omega_c$.
+\end{itemize}
+For an electron ($|q| = e$, $m = m_e$) in a field $B = 1\;\mathrm{T}$, one obtains
+$\ell_B \approx 2.56 \times 10^{-6}\;\mathrm{cm}$ and
+$\hbar\omega_c \approx 1.16 \times 10^{-4}\;\mathrm{eV}$, placing Landau level
+physics firmly in the regime accessible to semiconductor 2DEG systems at liquid
+helium temperatures.
+
+The commutation relation \eqref{eq:pi_commutator} can be re-expressed compactly
+in terms of these scales. Defining dimensionless operators
+$\hat{\Pi}_x = \hat{\pi}_x\,\ell_B/\hbar$ and
+$\hat{\Pi}_y = \hat{\pi}_y\,\ell_B/\hbar$, one obtains
+\begin{equation}
+    [\hat{\Pi}_x,\, \hat{\Pi}_y] = i\,\mathrm{sgn}(q)\,,
+    \label{eq:pi_dimensionless}
+\end{equation}
+revealing that the magnetic field promotes the kinetic momentum components to a
+canonically conjugate pair---formally identical to position and momentum of a
+one-dimensional system. This observation is the algebraic foundation of the
+harmonic oscillator structure of Landau levels.
+
+\subsection{Gauge freedom and gauge invariance}
+\label{subsec:gauge_freedom}
+
+The vector potential $\mathbf{A}$ is not uniquely determined by the physical field
+$\mathbf{B}$: any \emph{gauge transformation}
+\begin{equation}
+    \mathbf{A} \to \mathbf{A}' = \mathbf{A} + \boldsymbol{\nabla}\chi(\mathbf{r})
+    \label{eq:gauge_transformation_A}
+\end{equation}
+for an arbitrary differentiable scalar function $\chi(\mathbf{r})$ leaves
+$\mathbf{B} = \boldsymbol{\nabla}\times\mathbf{A}$ unchanged, since
+$\boldsymbol{\nabla}\times(\boldsymbol{\nabla}\chi) \equiv 0$. Under this
+transformation, the Schr\"odinger equation
+\begin{equation}
+    \frac{1}{2m}\left(\hat{\mathbf{p}} - \frac{q}{c}\,\mathbf{A}\right)^{\!2}\psi
+    = E\,\psi
+    \label{eq:schrodinger_general}
+\end{equation}
+remains form-invariant provided the wave function transforms as
+\begin{equation}
+    \psi(\mathbf{r}) \to \psi'(\mathbf{r})
+    = \exp\!\left[\frac{iq\,\chi(\mathbf{r})}{\hbar c}\right]\psi(\mathbf{r}).
+    \label{eq:gauge_transformation_psi}
+\end{equation}
+\textbf{Proof.} Under the gauge transformation
+$\mathbf{A}\to\mathbf{A}' = \mathbf{A}+\boldsymbol{\nabla}\chi$, the kinetic
+momentum operator transforms as
+\begin{equation}
+    \hat{\boldsymbol{\pi}}' = \hat{\mathbf{p}} - \frac{q}{c}\mathbf{A}'
+    = \hat{\boldsymbol{\pi}} - \frac{q}{c}\boldsymbol{\nabla}\chi\,.
+    \label{eq:pi_prime}
+\end{equation}
+Acting on the transformed wave function $\psi' = e^{iq\chi/\hbar c}\,\psi$:
+\begin{align}
+    \hat{\boldsymbol{\pi}}'\,\psi'
+    &= \left(\hat{\boldsymbol{\pi}} - \frac{q}{c}\boldsymbol{\nabla}\chi\right)
+       e^{iq\chi/\hbar c}\,\psi \notag \\[4pt]
+    &= e^{iq\chi/\hbar c}\left[\hat{\boldsymbol{\pi}}\,\psi
+       + \frac{q}{c}(\boldsymbol{\nabla}\chi)\,\psi
+       - \frac{q}{c}(\boldsymbol{\nabla}\chi)\,\psi\right] \notag \\[4pt]
+    &= e^{iq\chi/\hbar c}\,\hat{\boldsymbol{\pi}}\,\psi\,.
+    \label{eq:pi_gauge_covariance}
+\end{align}
+The second line follows from the product rule:
+$\hat{\mathbf{p}}\bigl(e^{iq\chi/\hbar c}\psi\bigr) = e^{iq\chi/\hbar c}\bigl[\hat{\mathbf{p}}\,\psi + (q/c)(\boldsymbol{\nabla}\chi)\,\psi\bigr]$.
+Applying this result twice, one immediately obtains
+$\hat{\boldsymbol{\pi}}'^{\,2}\,\psi' = e^{iq\chi/\hbar c}\,\hat{\boldsymbol{\pi}}^2\,\psi$,
+which proves that $\psi'$ satisfies the Schr\"odinger equation in the primed gauge
+with the \emph{same} energy eigenvalue~$E$. \hfill$\square$
+
+This result guarantees that all measurable quantities---energy eigenvalues,
+probability densities $|\psi|^2$, and expectation values of gauge-invariant
+operators such as $\hat{\boldsymbol{\pi}}$---are independent of the gauge choice.
+Nevertheless, different gauges select different coordinate systems in which the
+Hamiltonian assumes its simplest form, and the choice of gauge has profound
+consequences for the \emph{geometry} of the wave functions, as we now demonstrate.
+
+\subsection{The Landau gauge}
+\label{subsec:landau_gauge}
+
+\subsubsection{Definition and symmetry}
+\label{subsubsec:landau_def}
+
+The \emph{Landau gauge} is defined by
+\begin{equation}
+    \mathbf{A}_L = Bx\,\hat{\mathbf{y}}\,.
+    \label{eq:landau_gauge_def}
+\end{equation}
+One readily verifies that
+$\boldsymbol{\nabla}\times\mathbf{A}_L = (\partial_x A_y - \partial_y A_x)\hat{\mathbf{z}} = B\hat{\mathbf{z}}$
+as required. This gauge explicitly breaks translational invariance in the
+$x$-direction---the vector potential depends on $x$---while preserving
+translational invariance in the $y$-direction. Consequently, the canonical
+momentum component $\hat{p}_y$ commutes with the Hamiltonian:
+\begin{equation}
+    [\hat{H},\,\hat{p}_y] = 0\,,
+    \label{eq:py_commutes}
+\end{equation}
+and its eigenvalue $\hbar k_y$ is a good quantum number. The natural geometry of
+the Landau gauge is \emph{rectangular}: wave functions are plane waves in $y$ and
+localized in $x$, making this gauge ideally suited to problems involving Hall bars,
+strip geometries, and edge states~\cite{Tong2016}.
+
+\subsubsection{Reduction to a harmonic oscillator}
+\label{subsubsec:landau_reduction}
+
+Restricting to two dimensions ($\hat{p}_z = 0$), the Hamiltonian in the Landau
+gauge reads
+\begin{align}
+    \hat{H} &= \frac{1}{2m}\left[\hat{p}_x^2
+             + \left(\hat{p}_y + \frac{|q|B}{c}\,\hat{x}\right)^{\!2}\right]
+    \label{eq:hamiltonian_landau}
+\end{align}
+where we have taken $q = -|q|$ for an electron (with $|q| = e$), so the minimal
+coupling becomes $\hat{p}_y - (-e/c)(Bx) = \hat{p}_y + (eB/c)\hat{x}$. Since
+$\hat{p}_y$ commutes with $\hat{H}$, we adopt the separation ansatz
+\begin{equation}
+    \psi_{k_y}(x,y) = \frac{e^{ik_y y}}{\sqrt{L_y}}\,\phi(x)\,,
+    \label{eq:separation_ansatz}
+\end{equation}
+where $L_y$ is the system length in the $y$-direction and $k_y = 2\pi n_y/L_y$
+($n_y \in \mathbb{Z}$) under periodic boundary conditions. Substituting into
+$\hat{H}\psi = E\psi$ and replacing $\hat{p}_y \to \hbar k_y$:
+\begin{align}
+    \hat{H}_{k_y}\,\phi(x)
+    &= \frac{1}{2m}\left[\hat{p}_x^2
+       + \left(\hbar k_y + \frac{eB}{c}\,x\right)^{\!2}\right]\phi(x) \notag \\[4pt]
+    &= \frac{1}{2m}\left[\hat{p}_x^2
+       + \frac{e^2B^2}{c^2}\left(x + \frac{\hbar c\,k_y}{eB}\right)^{\!2}\right]\phi(x)
+       \notag \\[4pt]
+    &= \left[\frac{\hat{p}_x^2}{2m}
+       + \frac{1}{2}m\omega_c^2\bigl(x - x_0\bigr)^2\right]\phi(x)\,,
+    \label{eq:displaced_HO}
+\end{align}
+where we have identified the cyclotron frequency $\omega_c = eB/mc$ and defined
+the \emph{guiding center coordinate}
+\begin{equation}
+    \boxed{x_0 = -k_y\,\ell_B^2 = -\frac{\hbar c\,k_y}{eB}\,.}
+    \label{eq:guiding_center}
+\end{equation}
+
+Equation~\eqref{eq:displaced_HO} is precisely the Hamiltonian of a
+one-dimensional quantum harmonic oscillator centered at $x = x_0$, with
+frequency~$\omega_c$. The remarkable feature is that the quantum number $k_y$,
+which labels the free-particle momentum in the $y$-direction, has been transmuted
+into the \emph{position} $x_0$ of the oscillator in the $x$-direction. This
+momentum-to-position transmutation is a hallmark of Landau level physics: the
+magnetic field entangles the two spatial degrees of freedom, converting a
+translationally invariant direction into a label for spatially distinct,
+degenerate orbits.
+
+\subsubsection{Physical interpretation of the guiding center}
+\label{subsubsec:guiding_center_phys}
+
+The guiding center $x_0$ has a direct classical analogue. In classical mechanics,
+a charged particle in a uniform magnetic field executes circular cyclotron motion
+about a fixed center $(x_0, y_0)$. The coordinates of this center are constants
+of motion---they do not evolve with time---and different choices of $(x_0, y_0)$
+correspond to physically distinct orbits with identical energy. Quantum
+mechanically, the guiding center coordinate $x_0$ plays the same role: it labels
+the position of the center of the cyclotron orbit, and the energy is independent
+of $x_0$ (equivalently, of $k_y$). This independence is the microscopic origin of
+the macroscopic degeneracy of Landau levels~\cite{CohenTannoudji1977}.
+
+Crucially, the guiding center coordinates $(\hat{X}_0, \hat{Y}_0)$ defined by
+\begin{equation}
+    \hat{X}_0 = \hat{x} + \frac{c\,\hat{\pi}_y}{qB}\,, \qquad
+    \hat{Y}_0 = \hat{y} - \frac{c\,\hat{\pi}_x}{qB}
+    \label{eq:guiding_center_ops}
+\end{equation}
+satisfy the commutation relation
+\begin{equation}
+    [\hat{X}_0,\, \hat{Y}_0] = -i\ell_B^2\,,
+    \label{eq:guiding_center_commutator}
+\end{equation}
+which follows directly from \eqref{eq:pi_commutator}. This non-commutativity
+implies that the two guiding center coordinates cannot be simultaneously
+specified---the center of the cyclotron orbit is ``fuzzy'' on the scale of
+$\ell_B$, occupying a minimal area $\sim 2\pi\ell_B^2$ in the $xy$-plane. This
+result is the geometric manifestation of the uncertainty principle applied to the
+magnetically coupled degrees of freedom and provides an elegant counting of the
+degeneracy: the number of distinguishable guiding center positions in a sample of
+area $\mathcal{A}$ is $\mathcal{A}/(2\pi\ell_B^2) = eB\mathcal{A}/(hc)$, which
+is precisely the number of flux quanta penetrating the
+sample~\cite{Tong2016, CohenTannoudji1977}.
+
+\subsection{The symmetric gauge}
+\label{subsec:symmetric_gauge}
+
+\subsubsection{Definition and rotational symmetry}
+\label{subsubsec:symmetric_def}
+
+The \emph{symmetric gauge} is defined by
+\begin{equation}
+    \mathbf{A}_S = \frac{B}{2}\bigl(-y,\, x,\, 0\bigr)
+    = \frac{B}{2}\,\hat{\mathbf{z}}\times\mathbf{r}\,.
+    \label{eq:symmetric_gauge_def}
+\end{equation}
+Verification proceeds identically:
+$\boldsymbol{\nabla}\times\mathbf{A}_S = \bigl[\partial_x(Bx/2) - \partial_y(-By/2)\bigr]\hat{\mathbf{z}} = B\hat{\mathbf{z}}$.
+Unlike the Landau gauge, the symmetric gauge treats the $x$ and $y$ coordinates
+on equal footing, manifestly preserving the \emph{rotational} symmetry of the
+physical problem about the $z$-axis. Consequently, the $z$-component of the
+\emph{canonical} angular momentum
+\begin{equation}
+    \hat{L}_z = \hat{x}\hat{p}_y - \hat{y}\hat{p}_x
+    \label{eq:Lz_def}
+\end{equation}
+commutes with the Hamiltonian:
+\begin{equation}
+    [\hat{H},\, \hat{L}_z] = 0\,,
+    \label{eq:Lz_commutes}
+\end{equation}
+and its eigenvalue $m\hbar$ ($m = 0, \pm 1, \pm 2, \ldots$) is a good quantum
+number. The symmetric gauge is the natural choice for problems with circular
+geometry, such as quantum dots, parabolic confinement potentials, and the analysis
+of angular momentum eigenstates in the lowest Landau level~\cite{CohenTannoudji1977}.
+
+\subsubsection{Hamiltonian in the symmetric gauge}
+\label{subsubsec:symmetric_hamiltonian}
+
+In two dimensions with $q = -e$, the Hamiltonian in the symmetric gauge takes the
+form
+\begin{align}
+    \hat{H} &= \frac{1}{2m}\left[\left(\hat{p}_x + \frac{eB}{2c}\,\hat{y}\right)^{\!2}
+             + \left(\hat{p}_y - \frac{eB}{2c}\,\hat{x}\right)^{\!2}\right].
+    \label{eq:hamiltonian_symmetric_raw}
+\end{align}
+Expanding the squares and collecting terms:
+\begin{align}
+    \hat{H} &= \frac{\hat{p}_x^2 + \hat{p}_y^2}{2m}
+             + \frac{eB}{2mc}\bigl(\hat{y}\hat{p}_x - \hat{x}\hat{p}_y\bigr)
+             + \frac{e^2B^2}{8mc^2}\bigl(\hat{x}^2 + \hat{y}^2\bigr) \notag \\[4pt]
+            &= \frac{\hat{\mathbf{p}}^2}{2m}
+             - \frac{\omega_c}{2}\,\hat{L}_z
+             + \frac{m\omega_c^2}{8}\bigl(\hat{x}^2 + \hat{y}^2\bigr),
+    \label{eq:hamiltonian_symmetric_expanded}
+\end{align}
+where we used $\hat{y}\hat{p}_x - \hat{x}\hat{p}_y = -\hat{L}_z$ and
+$\omega_c = eB/mc$.
+
+The three terms in \eqref{eq:hamiltonian_symmetric_expanded} have distinct
+physical interpretations:
+\begin{enumerate}
+    \item $\hat{\mathbf{p}}^2/2m$ is the ordinary kinetic energy of a free
+          particle.
+    \item $-(\omega_c/2)\hat{L}_z$ couples the angular momentum to the field,
+          producing a Zeeman-like splitting proportional to the magnetic quantum
+          number~$m$. This is the orbital analogue of the spin Zeeman effect.
+    \item $(m\omega_c^2/8)(\hat{x}^2 + \hat{y}^2)$ is a \emph{harmonic confining
+          potential}---a fictitious isotropic trap with frequency $\omega_c/2$
+          arising solely from the magnetic field. This diamagnetic term confines
+          the particle to the vicinity of the origin and is the physical mechanism
+          behind Landau diamagnetism.
+\end{enumerate}
+
+The Hamiltonian~\eqref{eq:hamiltonian_symmetric_expanded} is precisely that of a
+\emph{two-dimensional isotropic harmonic oscillator} of frequency $\omega_c/2$
+perturbed by the angular momentum coupling. It can be rewritten in a compact form
+using creation and annihilation operators for right- and left-circular quanta,
+as will be developed in Section~\ref{sec:exact_solution}.
+
+\subsection{Explicit gauge equivalence}
+\label{subsec:gauge_equivalence}
+
+The Landau gauge $\mathbf{A}_L = Bx\,\hat{\mathbf{y}}$ and the symmetric gauge
+$\mathbf{A}_S = (B/2)(-y, x, 0)$ are related by the gauge function
+\begin{equation}
+    \chi(\mathbf{r}) = \frac{B}{2}\,xy\,,
+    \label{eq:gauge_function}
+\end{equation}
+since
+\begin{equation}
+    \mathbf{A}_L - \mathbf{A}_S
+    = Bx\,\hat{\mathbf{y}} - \frac{B}{2}(-y, x, 0)
+    = \frac{B}{2}\bigl(y,\, x,\, 0\bigr)
+    = \boldsymbol{\nabla}\!\left(\frac{Bxy}{2}\right)\!.
+    \label{eq:gauge_function_verify}
+\end{equation}
+The corresponding unitary transformation connecting the wave functions in the two
+gauges is
+\begin{equation}
+    \boxed{\psi_L(\mathbf{r})
+    = \exp\!\left[-\frac{ieB\,xy}{2\hbar c}\right]\psi_S(\mathbf{r})\,.}
+    \label{eq:gauge_unitary}
+\end{equation}
+This is a \emph{position-dependent phase transformation}---a local $U(1)$ rotation
+in the internal space of the wave function. It leaves $|\psi|^2$ and all
+gauge-invariant expectation values unchanged, while rotating the ``intrinsic
+frame'' in which the wave function is expressed.
+
+\subsection{Summary and gauge contrast}
+\label{subsec:gauge_contrast}
+
+Table~\ref{tab:gauge_comparison} summarizes the key structural differences
+between the two gauges.
+
+\begin{table}[h]
+\centering
+\caption{Comparison of the Landau and symmetric gauges for a uniform field
+$\mathbf{B} = B\hat{\mathbf{z}}$.}
+\label{tab:gauge_comparison}
+\begin{tabular}{lcc}
+\hline\hline
+\textbf{Property}           & \textbf{Landau gauge}     & \textbf{Symmetric gauge} \\
+\hline
+$\mathbf{A}$                & $Bx\,\hat{\mathbf{y}}$    & $\frac{B}{2}(-y,x,0)$ \\[3pt]
+Preserved symmetry          & Translation in $y$         & Rotation about $z$ \\[3pt]
+Good quantum number         & $k_y$ ($\hat{p}_y$)        & $m$ ($\hat{L}_z$) \\[3pt]
+Natural geometry            & Rectangular (Hall bar)     & Circular (quantum dot) \\[3pt]
+Wave function profile       & Plane wave $\times$ Hermite & Laguerre $\times$ Gaussian \\[3pt]
+Degeneracy label            & Guiding center $x_0$      & Angular momentum $m$ \\[3pt]
+Reduced Hamiltonian         & 1D harmonic oscillator     & 2D isotropic oscillator \\
+\hline\hline
+\end{tabular}
+\end{table}
+
+Despite these structural differences, the energy spectrum
+\begin{equation}
+    E_n = \hbar\omega_c\!\left(n + \tfrac{1}{2}\right)
+    \label{eq:landau_spectrum_final}
+\end{equation}
+is identical in both gauges, as guaranteed by gauge invariance. The choice of
+gauge is therefore a matter of convenience, dictated by the geometry of the
+physical system under study: the Landau gauge for rectangular samples and Hall
+bars where edge states are naturally described, and the symmetric gauge for
+circular geometries and problems where angular momentum is a natural conserved
+quantity.
+
+The gauge freedom exhibited here is not merely a mathematical curiosity---it is a
+concrete manifestation of the local $U(1)$ gauge symmetry that underlies all of
+electrodynamics. The vector potential $\mathbf{A}$, though not itself an
+observable, plays an indispensable role in quantum mechanics: it enters the
+Hamiltonian, determines the phase of the wave function, and gives rise to
+observable interference effects such as the Aharonov--Bohm
+effect~\cite{AharonovBohm1959}. In the context of Landau levels, the gauge choice
+selects the \emph{basis} of degenerate states within each level, and the gauge
+transformation~\eqref{eq:gauge_unitary} provides the explicit change-of-basis
+matrix connecting the two natural representations.

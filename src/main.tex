@@ -1,0 +1,32 @@
+\documentclass[twocolumn,10pt,journal,compsoc]{IEEEtran}
+\usepackage[english]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{mathtools}
+\usepackage{graphicx}
+\usepackage{cite}
+\usepackage{hyperref}
+
+\begin{document}
+
+\title{Sistemas Cuánticos en Campos Magnéticos: Niveles de Landau, Simetrías e Invariancia de Gauge}
+\author{Salomón}
+\markboth{Monografía de Física de la Materia Condensada --- Universidad de Antioquia}{}
+
+\maketitle
+
+\begin{abstract}
+This monograph presents a comprehensive study of a charged particle confined to two dimensions under the action of a uniform perpendicular magnetic field. We derive in detail the quantum Hamiltonian via the minimal coupling prescription, analyze the implications of broken symmetries under the Landau and symmetric gauge choices, obtain the exact quantization of the energy spectrum into Landau levels, and examine the macroscopic degeneracy arising from the magnetic flux threading the sample. The interplay between gauge invariance, spatial geometry, and topological structure is emphasized throughout.
+\end{abstract}
+
+% Inclusión modular de las secciones que redactarán los agentes
+\input{secciones/01_introduccion.tex}
+\input{secciones/02_hamiltoniano_gauges.tex}
+\input{secciones/03_solucion_exacta.tex}
+\input{secciones/04_degeneracion_simetrias.tex}
+\input{secciones/05_aplicaciones.tex}
+
+\bibliographystyle{ieeetr}
+\bibliography{referencias}
+
+\end{document}
