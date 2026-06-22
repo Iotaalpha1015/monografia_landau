@@ -1,1 +1,92 @@
-% Section 3 — Exact Solution (to be drafted)
+% ============================================================
+%   Section 3 — Exact Solution of the Eigenvalue Problem
+% ============================================================
+\section{Exact solution of the eigenvalue problem}
+\label{sec:exact_solution}
+
+\subsection{Landau gauge: reduction to a harmonic oscillator}
+\label{subsec:landau_solution}
+
+In the Landau gauge $\mathbf{A}=Bx\,\hat{\mathbf{y}}$, the 2D Hamiltonian
+\eqref{eq:hamiltonian_landau} commutes with $\hat{p}_y$. The separation ansatz
+$\psi(x,y)=e^{ik_y y}\phi(x)/\sqrt{L_y}$ reduces the eigenvalue equation
+$\hat{H}\psi=E\psi$ to a one-dimensional harmonic oscillator centered at the
+guiding center $x_0 = -k_y\ell_B^2$ (cf.\ Eq.~\eqref{eq:displaced_HO}):
+\begin{equation}
+    \left[-\frac{\hbar^2}{2m}\frac{d^2}{dx^2}
+    + \frac{1}{2}m\omega_c^2(x-x_0)^2\right]\phi_n = E_n\,\phi_n\,.
+    \label{eq:HO_eigenvalue}
+\end{equation}
+
+\subsection{Algebraic solution via ladder operators}
+\label{subsec:ladder_ops}
+
+Introducing the dimensionless variable $\xi=(x-x_0)/\ell_B$ and defining
+\begin{equation}
+    \hat{a} = \frac{1}{\sqrt{2}}\!\left(\xi + \frac{d}{d\xi}\right),\quad
+    \hat{a}^\dagger = \frac{1}{\sqrt{2}}\!\left(\xi - \frac{d}{d\xi}\right),
+    \label{eq:ladder_operators}
+\end{equation}
+with $[\hat{a},\hat{a}^\dagger]=1$, the Hamiltonian becomes
+$\hat{H}_{k_y}=\hbar\omega_c(\hat{a}^\dagger\hat{a}+\tfrac{1}{2})$. Standard
+harmonic oscillator algebra yields the energy eigenvalues
+\begin{equation}
+    \boxed{E_n = \hbar\omega_c\!\left(n + \tfrac{1}{2}\right),
+    \qquad n = 0,1,2,\ldots}
+    \label{eq:landau_energies}
+\end{equation}
+which are independent of the quantum number $k_y$---hence the macroscopic
+degeneracy analyzed in Section~\ref{sec:degeneracy_symmetries}.
+
+\subsection{Normalized wave functions}
+\label{subsec:wavefunctions}
+
+The eigenstates are
+\begin{equation}
+    \psi_{n,k_y}(x,y)
+    = \frac{e^{ik_y y}}{\sqrt{L_y}}\,
+      \frac{1}{\sqrt{2^n n!\,\sqrt{\pi}\,\ell_B}}\;
+      H_n\!\!\left(\frac{x-x_0}{\ell_B}\right)
+      e^{-(x-x_0)^2/2\ell_B^2},
+    \label{eq:landau_wavefunctions}
+\end{equation}
+where $H_n(\xi)$ are Hermite polynomials of degree $n$. Each wave function is a
+plane wave in $y$ localized in $x$ around $x_0$, with spatial extent
+$\sim\!\ell_B\sqrt{2n+1}$. The lowest Landau level ($n=0$) wave functions are
+Gaussians centered at $x_0$; higher levels acquire nodes through the oscillatory
+structure of $H_n$.
+
+\subsection{Symmetric gauge and angular momentum eigenstates}
+\label{subsec:symmetric_solution}
+
+In the symmetric gauge $\mathbf{A}_S=(B/2)(-y,x,0)$, the Hamiltonian
+\eqref{eq:hamiltonian_symmetric_expanded} commutes with $\hat{L}_z$. Introducing
+complex coordinates $z=x+iy$, $\bar{z}=x-iy$ and the ladder operators
+\begin{align}
+    \hat{a} &= -i\sqrt{2}\,\ell_B\left(\frac{\partial}{\partial\bar{z}}
+              + \frac{z}{4\ell_B^2}\right), &
+    \hat{a}^\dagger &= i\sqrt{2}\,\ell_B\left(\frac{\partial}{\partial z}
+              - \frac{\bar{z}}{4\ell_B^2}\right),
+    \label{eq:symmetric_ladder_a}
+\end{align}
+one obtains $\hat{H}=\hbar\omega_c(\hat{a}^\dagger\hat{a}+\tfrac{1}{2})$,
+confirming the gauge-invariant spectrum \eqref{eq:landau_energies}. The
+simultaneous eigenstates of $\hat{H}$ and $\hat{L}_z$ (eigenvalue $m\hbar$) are
+\begin{equation}
+    \psi_{n,m}(r,\theta)
+    = \mathcal{N}_{n,m}\left(\frac{r}{\ell_B}\right)^{\!|m|}
+      L_{n_r}^{|m|}\!\left(\frac{r^2}{2\ell_B^2}\right)
+      e^{im\theta}\,e^{-r^2/4\ell_B^2},
+    \label{eq:symmetric_wavefunctions}
+\end{equation}
+where $L_{n_r}^{|m|}$ is an associated Laguerre polynomial,
+$n_r=\tfrac{1}{2}(n-|m|+m)$ is the radial quantum number, and $\mathcal{N}_{n,m}$
+is a normalization constant. In the lowest Landau level ($n=0$), only $m\leq 0$
+is permitted and the wave functions reduce to the analytic form
+\begin{equation}
+    \psi_{0,m}(z,\bar{z}) \propto z^{|m|}\,e^{-|z|^2/4\ell_B^2},
+    \label{eq:LLL_analytic}
+\end{equation}
+which is holomorphic in $z$ up to the Gaussian factor---a property exploited
+extensively in Laughlin's theory of the fractional quantum Hall
+effect~\cite{Laughlin1983}.

@@ -51,77 +51,23 @@ calculation yields
        \hat{p}_j - \frac{q}{c}A_j(\hat{\mathbf{r}})\right] \notag \\[4pt]
     &= -\frac{q}{c}\bigl[\hat{p}_i,\, A_j(\hat{\mathbf{r}})\bigr]
        +\frac{q}{c}\bigl[\hat{p}_j,\, A_i(\hat{\mathbf{r}})\bigr] \notag \\[4pt]
-    &= -\frac{q}{c}\bigl(-i\hbar\,\partial_i A_j\bigr)
-       +\frac{q}{c}\bigl(-i\hbar\,\partial_j A_i\bigr) \notag \\[4pt]
     &= \frac{i\hbar q}{c}\bigl(\partial_i A_j - \partial_j A_i\bigr)
      = \frac{i\hbar q}{c}\,\epsilon_{ijk}\,B_k\,,
     \label{eq:pi_commutator_general}
 \end{align}
-where we have used $[\hat{p}_i, f(\hat{\mathbf{r}})] = -i\hbar\,\partial_i f$
-and $(\boldsymbol{\nabla}\times\mathbf{A})_k = \epsilon_{ijk}\,\partial_i A_j$.
-
-For a uniform magnetic field $\mathbf{B} = B\hat{\mathbf{z}}$, the only
-non-vanishing component is
+where we have used $[\hat{p}_i, f(\hat{\mathbf{r}})] = -i\hbar\,\partial_i f$.
+For a uniform field $\mathbf{B} = B\hat{\mathbf{z}}$, the only non-vanishing
+component is
 \begin{equation}
     \boxed{[\hat{\pi}_x,\, \hat{\pi}_y] = \frac{i\hbar q B}{c}\,.}
     \label{eq:pi_commutator}
 \end{equation}
-This result is of fundamental importance: it states that the two components of
-the kinetic momentum perpendicular to $\mathbf{B}$ are \emph{incompatible}
-observables, satisfying an uncertainty relation
-$\Delta\pi_x\,\Delta\pi_y \geq \hbar|qB|/2c$. The non-commutativity is a
-direct consequence of the magnetic field and has no analogue for a free particle.
-Physically, this reflects the fact that the velocity components $v_x$ and $v_y$
-cannot be simultaneously specified to arbitrary precision---the Lorentz force
-continuously rotates the velocity vector, coupling the two components
-inextricably.
+This non-commutativity---with no free-particle analogue---implies an uncertainty
+relation $\Delta\pi_x\,\Delta\pi_y \geq \hbar|qB|/2c$ and reflects the
+inextricable coupling of $v_x$ and $v_y$ by the Lorentz force.
 
-\subsection{The cyclotron frequency and the magnetic length}
-\label{subsec:cyclotron_freq}
+Two fundamental scales emerge from \eqref{eq:pi_commutator}: the \emph{cyclotron frequency} $\omega_c = |q|B/mc$ and the \emph{magnetic length} $\ell_B = \sqrt{\hbar c/|q|B}$. The dimensionless operators $\hat{\Pi}_{x,y}=\hat{\pi}_{x,y}\,\ell_B/\hbar$ satisfy $[\hat{\Pi}_x,\hat{\Pi}_y]=i\,\mathrm{sgn}(q)$, forming the algebraic foundation of the harmonic oscillator structure of Landau levels.
 
-Before proceeding to specific gauge choices, it is useful to identify the two
-fundamental scales that govern the physics. The \emph{cyclotron frequency}
-\begin{equation}
-    \omega_c = \frac{|q|B}{mc}
-    \label{eq:cyclotron_frequency}
-\end{equation}
-is the angular frequency of the classical circular orbit. It sets the energy
-spacing $\hbar\omega_c$ between successive Landau levels.
-
-The \emph{magnetic length}
-\begin{equation}
-    \ell_B = \sqrt{\frac{\hbar c}{|q|B}}
-    \label{eq:magnetic_length}
-\end{equation}
-is the characteristic quantum length scale of the problem. Its physical meaning
-is multifold:
-\begin{itemize}
-    \item It is the radius of the ground-state cyclotron orbit, i.e., the
-          spatial extent of the $n=0$ Landau level wave function.
-    \item It defines the area per quantum state: each state in a Landau level
-          occupies an area $2\pi\ell_B^2$ in the $xy$-plane, equal to the area
-          threaded by one flux quantum $\Phi_0 = hc/|q|$.
-    \item It is the de~Broglie wavelength of a particle whose kinetic energy
-          equals $\frac{1}{2}\hbar\omega_c$.
-\end{itemize}
-For an electron ($|q| = e$, $m = m_e$) in a field $B = 1\;\mathrm{T}$, one obtains
-$\ell_B \approx 2.56 \times 10^{-6}\;\mathrm{cm}$ and
-$\hbar\omega_c \approx 1.16 \times 10^{-4}\;\mathrm{eV}$, placing Landau level
-physics firmly in the regime accessible to semiconductor 2DEG systems at liquid
-helium temperatures.
-
-The commutation relation \eqref{eq:pi_commutator} can be re-expressed compactly
-in terms of these scales. Defining dimensionless operators
-$\hat{\Pi}_x = \hat{\pi}_x\,\ell_B/\hbar$ and
-$\hat{\Pi}_y = \hat{\pi}_y\,\ell_B/\hbar$, one obtains
-\begin{equation}
-    [\hat{\Pi}_x,\, \hat{\Pi}_y] = i\,\mathrm{sgn}(q)\,,
-    \label{eq:pi_dimensionless}
-\end{equation}
-revealing that the magnetic field promotes the kinetic momentum components to a
-canonically conjugate pair---formally identical to position and momentum of a
-one-dimensional system. This observation is the algebraic foundation of the
-harmonic oscillator structure of Landau levels.
 
 \subsection{Gauge freedom and gauge invariance}
 \label{subsec:gauge_freedom}

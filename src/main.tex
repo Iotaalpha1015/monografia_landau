@@ -7,6 +7,33 @@
 \usepackage{cite}
 \usepackage{hyperref}
 
+% ── Layout micro-adjustments ──────────────────────────────────────────────────
+\widowpenalty=10000       % no widow lines (single line at top of column)
+\clubpenalty=10000        % no orphan lines (single line at bottom of column)
+\displaywidowpenalty=10000
+
+% Tighter display-math vertical spacing
+\setlength{\abovedisplayskip}{4pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{4pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{2pt plus 1pt}
+\setlength{\belowdisplayshortskip}{2pt plus 1pt}
+
+% Compress IEEEtran section/subsection vertical spacing
+\makeatletter
+\def\section{\@startsection{section}{1}{\z@}{1.5ex \@plus 0.5ex \@minus 0.2ex}%
+  {0.8ex \@plus 0.1ex}{\normalfont\large\bfseries}}
+\def\subsection{\@startsection{subsection}{2}{\z@}{1.2ex \@plus 0.4ex \@minus 0.2ex}%
+  {0.6ex \@plus 0.1ex}{\normalfont\normalsize\bfseries}}
+\makeatother
+
+% Tighten bibliography
+\let\OLDthebibliography\thebibliography
+\renewcommand\thebibliography[1]{%
+  \OLDthebibliography{#1}%
+  \setlength{\parskip}{0pt}%
+  \setlength{\itemsep}{0pt plus 0.2ex}%
+}
+
 \begin{document}
 
 \title{Sistemas Cuánticos en Campos Magnéticos: Niveles de Landau, Simetrías e Invariancia de Gauge}

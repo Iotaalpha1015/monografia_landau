@@ -1,1 +1,73 @@
-% Section 4 — Degeneracy and Symmetries (to be drafted)
+% ============================================================
+%   Section 4 — Macroscopic Degeneracy and Symmetry Algebra
+% ============================================================
+\section{Macroscopic degeneracy and symmetry algebra}
+\label{sec:degeneracy_symmetries}
+
+\subsection{Flux counting and the degeneracy per Landau level}
+\label{subsec:flux_counting}
+
+The energy eigenvalues $E_n=\hbar\omega_c(n+\tfrac{1}{2})$ are independent of the
+quantum number $k_y$ in the Landau gauge (equivalently, of $m$ in the symmetric
+gauge). The number of degenerate states per level is determined by a simple
+phase-space argument. Under periodic boundary conditions on a rectangular sample
+of dimensions $L_x\times L_y$, the allowed momenta are
+$k_y = 2\pi n_y/L_y$, and the guiding center $x_0=-k_y\ell_B^2$ must lie within
+$0\leq x_0 \leq L_x$. The number of states is therefore
+\begin{equation}
+    N_\phi = \frac{L_x L_y}{2\pi\ell_B^2}
+    = \frac{eB\mathcal{A}}{hc}
+    = \frac{\Phi}{\Phi_0}\,,
+    \label{eq:degeneracy}
+\end{equation}
+where $\mathcal{A}=L_xL_y$ is the sample area,
+$\Phi=B\mathcal{A}$ the total magnetic flux, and
+$\Phi_0=hc/e$ the magnetic flux quantum~\cite{Tong2016}. Thus, each Landau level
+accommodates exactly \emph{one quantum state per flux quantum} threading the
+sample---a macroscopic number for laboratory fields.
+
+\subsection{Algebraic structure: cyclotron and guiding center operators}
+\label{subsec:operator_algebra}
+
+The degeneracy has an elegant operator-algebraic origin. In the symmetric gauge,
+one defines two independent pairs of bosonic ladder operators from the kinetic
+momentum $\hat{\boldsymbol{\pi}}$ and the guiding center
+$(\hat{X}_0,\hat{Y}_0)$~\cite{CohenTannoudji1977}:
+\begin{align}
+    \hat{a}   &= \frac{\ell_B}{\sqrt{2}\hbar}
+                 (\hat{\pi}_x - i\hat{\pi}_y), &
+    \hat{a}^\dagger &= \frac{\ell_B}{\sqrt{2}\hbar}
+                 (\hat{\pi}_x + i\hat{\pi}_y),
+    \label{eq:a_operators} \\[4pt]
+    \hat{b}   &= \frac{1}{\sqrt{2}\ell_B}
+                 (\hat{X}_0 + i\hat{Y}_0), &
+    \hat{b}^\dagger &= \frac{1}{\sqrt{2}\ell_B}
+                 (\hat{X}_0 - i\hat{Y}_0),
+    \label{eq:b_operators}
+\end{align}
+satisfying
+\begin{equation}
+    [\hat{a},\hat{a}^\dagger] = 1, \quad
+    [\hat{b},\hat{b}^\dagger] = 1, \quad
+    [\hat{a},\hat{b}] = [\hat{a},\hat{b}^\dagger] = 0.
+    \label{eq:ab_commutators}
+\end{equation}
+The Hamiltonian and canonical angular momentum decompose as
+\begin{align}
+    \hat{H}   &= \hbar\omega_c\bigl(\hat{a}^\dagger\hat{a} + \tfrac{1}{2}\bigr),
+    \label{eq:H_in_a} \\
+    \hat{L}_z &= \hbar\bigl(\hat{b}^\dagger\hat{b} - \hat{a}^\dagger\hat{a}\bigr).
+    \label{eq:Lz_in_ab}
+\end{align}
+Since $\hat{H}$ depends only on $\hat{a}^\dagger\hat{a}$, the operators
+$\hat{b}$ and $\hat{b}^\dagger$ commute with the Hamiltonian: they raise and
+lower the guiding center quantum number $n_b$ without changing the energy.
+Physically, $\hat{a}^\dagger$ creates a quantum of cyclotron motion (promoting
+the particle to a higher Landau level), while $\hat{b}^\dagger$ translates the
+guiding center within a \emph{fixed} Landau level, generating the intra-level
+degeneracy. The complete Fock basis $|n_a, n_b\rangle$ with
+$n_a, n_b = 0, 1, 2, \ldots$ diagonalizes $\hat{H}$ with eigenvalue
+$\hbar\omega_c(n_a + \tfrac{1}{2})$ and $\hat{L}_z$ with eigenvalue
+$\hbar(n_b - n_a)$, confirming that the degeneracy of the $n$-th Landau level
+equals $N_\phi$---the number of available $n_b$
+states~\cite{CohenTannoudji1977, Tong2016}.
